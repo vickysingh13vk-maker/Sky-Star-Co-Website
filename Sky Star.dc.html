@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;450;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #F6F4F0; color: #0B1526; font-family: "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #2E6BE6; text-decoration: none; }
+  a:hover { color: #0B1526; }
+  input, textarea, select, button { font: inherit; }
+  :focus-visible { outline: 2px solid #2E6BE6; outline-offset: 3px; }
+  ::selection { background: #0B1526; color: #F6F4F0; }
+</style>
+</helmet>
+
+<div style="min-height:100vh; background:#F6F4F0;">
+
+<header style="position:sticky; top:0; z-index:80; background:rgba(246,244,240,0.92); backdrop-filter:blur(14px); borderBottom:1px solid #DCD8D0;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px); height:96px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
+    <a href="#top" style="display:flex; align-items:center; gap:12px; color:#0B1526;">
+      <img src="uploads/pasted-1788468913295-0.png" alt="Sky Star: Trading &amp; Sourcing" style="height:clamp(46px,5vw,62px); width:auto; display:block;">
+    </a>
+    <nav style="display:flex; align-items:center; gap:clamp(14px,2vw,30px);" data-nav-desktop="">
+      <a href="#what-we-do" style="font-size:13.5px; font-weight:500; letter-spacing:0.01em; color:#3A4152;" style-hover="color:#0B1526;">What We Do</a>
+      <a href="#what-we-source" style="font-size:13.5px; font-weight:500; color:#3A4152;" style-hover="color:#0B1526;">What We Source</a>
+      <a href="#brands" style="font-size:13.5px; font-weight:500; color:#3A4152;" style-hover="color:#0B1526;">Brands</a>
+      <a href="#how-it-works" style="font-size:13.5px; font-weight:500; color:#3A4152;" style-hover="color:#0B1526;">How It Works</a>
+      <a href="#why-sky-star" style="font-size:13.5px; font-weight:500; color:#3A4152;" style-hover="color:#0B1526;">Why Sky Star</a>
+      <a href="#faq" style="font-size:13.5px; font-weight:500; color:#3A4152;" style-hover="color:#0B1526;">FAQ</a>
+      <a href="#contact" style="font-size:13.5px; font-weight:500; color:#3A4152;" style-hover="color:#0B1526;">Contact</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <a href="#contact" style="display:inline-flex; align-items:center; height:46px; padding:0 22px; background:#0B1526; color:#F6F4F0; font-family:Helvetica,Arial,sans-serif; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;" style-hover="background:#2E6BE6; color:#ffffff;">Request a Quote</a>
+      <button type="button" onClick="{{ toggleMenu }}" aria-label="Menu" style="display:none; width:46px; height:46px; align-items:center; justify-content:center; background:transparent; border:1px solid #CFCAC1; color:#0B1526; cursor:pointer;" data-burger="">
+        <span style="display:block; width:18px; height:9px; border-top:1.5px solid currentColor; border-bottom:1.5px solid currentColor;"></span>
+      </button>
+    </div>
+  </div>
+  <sc-if value="{{ menuOpen }}">
+    <div style="border-top:1px solid #DCD8D0; background:#F6F4F0; padding:14px clamp(20px,4vw,48px) 26px; display:flex; flex-direction:column;">
+      <a href="#what-we-do" onClick="{{ closeMenu }}" style="padding:14px 0; font-size:18px; font-weight:600; color:#0B1526; border-bottom:1px solid #E4E0D8;">What We Do</a>
+      <a href="#what-we-source" onClick="{{ closeMenu }}" style="padding:14px 0; font-size:18px; font-weight:600; color:#0B1526; border-bottom:1px solid #E4E0D8;">What We Source</a>
+      <a href="#brands" onClick="{{ closeMenu }}" style="padding:14px 0; font-size:18px; font-weight:600; color:#0B1526; border-bottom:1px solid #E4E0D8;">Brands</a>
+      <a href="#how-it-works" onClick="{{ closeMenu }}" style="padding:14px 0; font-size:18px; font-weight:600; color:#0B1526; border-bottom:1px solid #E4E0D8;">How It Works</a>
+      <a href="#why-sky-star" onClick="{{ closeMenu }}" style="padding:14px 0; font-size:18px; font-weight:600; color:#0B1526; border-bottom:1px solid #E4E0D8;">Why Sky Star</a>
+      <a href="#faq" onClick="{{ closeMenu }}" style="padding:14px 0; font-size:18px; font-weight:600; color:#0B1526; border-bottom:1px solid #E4E0D8;">FAQ</a>
+      <a href="#contact" onClick="{{ closeMenu }}" style="padding:14px 0; font-size:18px; font-weight:600; color:#0B1526;">Contact</a>
+    </div>
+  </sc-if>
+</header>
+
+<section id="top" style="background:#0B1526; color:#F6F4F0; position:relative; overflow:hidden; min-height:min(88vh,860px); display:flex; align-items:flex-end;">
+  <div style="position:absolute; inset:0;" data-hero-media="">
+    <sc-if value="{{ usePhoto }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; inset:0;">
+        <img src="uploads/pasted-1788470302378-0.png" alt="Air, sea and road freight coordinated internationally" style="width:100%; height:100%; object-fit:cover; object-position:100% 50%; display:block; filter:saturate(0.72) contrast(1.04) brightness(0.66);">
+        <div style="position:absolute; inset:0; background:linear-gradient(100deg,#0B1526 0%,rgba(11,21,38,0.92) 32%,rgba(11,21,38,0.5) 68%,rgba(11,21,38,0.32) 100%);"></div>
+        <div style="position:absolute; inset:0; background:linear-gradient(0deg,#0B1526 0%,rgba(11,21,38,0.18) 44%,rgba(11,21,38,0.55) 100%);"></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ useAbstract }}">
+      <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:flex-end;">
+        <div style="position:relative; width:min(52%,620px); aspect-ratio:1; margin-right:clamp(20px,6vw,110px);">
+          <div style="position:absolute; inset:0; border:1px solid rgba(147,164,190,0.32); border-radius:50%;"></div>
+          <div style="position:absolute; inset:12%; border:1px solid rgba(147,164,190,0.22); border-radius:50%;"></div>
+          <div style="position:absolute; inset:26%; border:1px solid rgba(46,107,230,0.5); border-radius:50%;"></div>
+          <div style="position:absolute; inset:45%; border-radius:50%; background:#2E6BE6;"></div>
+          <div style="position:absolute; left:-16%; right:-16%; top:50%; height:1px; background:rgba(147,164,190,0.28); transform:rotate(-18deg);"></div>
+          <div style="position:absolute; left:-16%; right:-16%; top:50%; height:1px; background:rgba(199,154,46,0.45); transform:rotate(16deg);"></div>
+        </div>
+      </div>
+    </sc-if>
+    <div style="position:absolute; inset:0; background-image:linear-gradient(to right,rgba(147,164,190,0.10) 1px,transparent 1px); background-size:calc(100%/12) 100%;"></div>
+  </div>
+  <div data-hero-inner="" style="position:relative; width:100%; max-width:1440px; margin:0 auto; padding:clamp(96px,13vw,180px) clamp(20px,4vw,48px) 0;">
+    <div style="max-width:min(100%,880px); padding-bottom:clamp(56px,7vw,104px);">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:34px;">
+        <span style="display:block; width:44px; height:1px; background:#2E6BE6;"></span>
+        <span style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#8FB3F2;">Trading &amp; Sourcing from Hong Kong</span>
+      </div>
+      <h1 style="font-family: Helvetica; font-weight: 700; font-size: clamp(38px,5.2vw,74px); line-height: 0.98; letter-spacing: -0.03em; margin: 0 0 28px; text-wrap: balance">Tell us what you need.<br><span style="color: #5D9BFF; font-family: Helvetica">We'll help source it and get it moving.</span></h1>
+      <p style="max-width: 52ch; font-size: clamp(15.5px,1.2vw,18px); line-height: 1.65; color: #C3CBD8; margin: 0 0 16px; text-wrap: pretty; font-family: Helvetica">Sky Star helps businesses source products from Asia, including vape products, LED lighting, toys and furniture, and coordinate purchasing and arrange delivery to their destination.</p>
+      <p style="max-width:52ch; font-size:clamp(15.5px,1.2vw,18px); line-height:1.65; color:#C3CBD8; margin:0 0 40px; text-wrap:pretty;">From your first requirement to the final shipment, you have one point of contact throughout the process.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:44px;">
+        <a href="#contact" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #2E6BE6; color: #ffffff; font-family: Helvetica; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600" style-hover="background:#F6F4F0; color:#0B1526;">Request a Quote</a>
+        <a href="#contact" style="display:inline-flex; align-items:center; height:56px; padding:0 30px; border:1px solid #35415A; color:#F6F4F0; font-family:Helvetica,Arial,sans-serif; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;" style-hover="border-color:#F6F4F0;"><img src="uploads/pasted-1788470446426-0.png" alt="" style="width:20px; height:20px; margin-right:12px; display:block; flex:none;">Chat on WhatsApp</a>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding-top:26px; border-top:1px solid #1E2C43; font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:#93A4BE;">
+        <span>Vape Products</span><span style="color:#2E6BE6; font-size:40.5px; line-height:0; display:inline-block; vertical-align:middle;">·</span>
+        <span style="font-family: Helvetica">Product Sourcing</span><span style="color:#2E6BE6; font-size:40.5px; line-height:0; display:inline-block; vertical-align:middle;">·</span>
+        <span style="font-family: Helvetica">Trading Support</span><span style="color:#2E6BE6; font-size:40.5px; line-height:0; display:inline-block; vertical-align:middle;">·</span>
+        <span>Air &amp; Sea Freight</span><span style="color:#2E6BE6; font-size:40.5px; line-height:0; display:inline-block; vertical-align:middle;">·</span>
+        <span>DDP Where Available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#0B1526; color:#F6F4F0; border-top:1px solid #1E2C43;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px);">
+    <div style="display:grid; grid-template-columns:repeat(4,1fr);" data-trust-grid="">
+      <div style="padding:clamp(28px,3vw,44px) clamp(18px,2vw,34px) clamp(28px,3vw,44px) 0; border-right:1px solid #1E2C43;">
+        <div style="width:26px; height:1px; background:#2E6BE6; margin-bottom:18px;"></div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 10px;">One Point of Contact</h3>
+        <p style="margin:0; font-size:14.5px; line-height:1.55; color:#93A4BE;">From product requirement to delivery.</p>
+      </div>
+      <div style="padding:clamp(28px,3vw,44px) clamp(18px,2vw,34px); border-right:1px solid #1E2C43;">
+        <div style="width:26px; height:1px; background:#2E6BE6; margin-bottom:18px;"></div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 10px;">Built for Business Buyers</h3>
+        <p style="margin:0; font-size:14.5px; line-height:1.55; color:#93A4BE;">Supporting importers, distributors and commercial requirements.</p>
+      </div>
+      <div style="padding:clamp(28px,3vw,44px) clamp(18px,2vw,34px); border-right:1px solid #1E2C43;">
+        <div style="width:26px; height:1px; background:#2E6BE6; margin-bottom:18px;"></div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 10px;">Sourced to Your Specification</h3>
+        <p style="margin:0; font-size:14.5px; line-height:1.55; color:#93A4BE;">Based on what you need, not a fixed product catalogue.</p>
+      </div>
+      <div style="padding:clamp(28px,3vw,44px) 0 clamp(28px,3vw,44px) clamp(18px,2vw,34px);">
+        <div style="width:26px; height:1px; background:#2E6BE6; margin-bottom:18px;"></div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 10px;">Freight Coordinated</h3>
+        <p style="margin:0; font-size:14.5px; line-height:1.55; color:#93A4BE;">Air and sea freight, with DDP arrangements where available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="what-we-do" style="background:#F6F4F0; padding:clamp(72px,9vw,140px) 0;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px);">
+    <div style="display:grid; grid-template-columns:0.9fr 1.1fr; gap:clamp(32px,5vw,80px); align-items:start; padding-bottom:clamp(48px,6vw,88px); border-bottom:1px solid #DCD8D0;" data-split="">
+      <div>
+        <div style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#2E6BE6; margin-bottom:22px;">From Requirement to Delivery</div>
+        <h2 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(32px,4.2vw,58px); line-height:1.02; letter-spacing:-0.03em; margin:0; text-wrap:balance;">Sourcing is only the beginning.</h2>
+      </div>
+      <div style="max-width:60ch;">
+        <p style="font-size:17px; line-height:1.7; color:#3A4152; margin:0 0 18px;">Finding a supplier is one thing.</p>
+        <p style="font-size:17px; line-height:1.7; color:#3A4152; margin:0 0 18px; text-wrap:pretty;">Knowing which supplier to work with, agreeing the product details, managing the order and arranging the shipment is another.</p>
+        <p style="font-size:17px; line-height:1.7; color:#0B1526; font-weight:600; margin:0 0 18px;">That is where Sky Star can help.</p>
+        <p style="font-size:17px; line-height:1.7; color:#3A4152; margin:0; text-wrap:pretty;">We bring sourcing, trading support and freight coordination together, giving you a clearer and more straightforward way to manage international purchasing.</p>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr;" data-service-grid="">
+      <div style="padding:clamp(34px,4vw,56px) clamp(24px,3vw,56px) clamp(34px,4vw,56px) 0; border-bottom:1px solid #DCD8D0; border-right:1px solid #DCD8D0;">
+        <div style="font-family:'Material Symbols Outlined'; font-size:36px; line-height:1; color:#2E6BE6; margin-bottom:22px;">inventory_2</div>
+        <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:20px;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:13px; letter-spacing:0.1em; color:#B0AA9E;">01</span>
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(21px,2vw,27px); letter-spacing:-0.01em; margin:0;">Product Sourcing</h3>
+        </div>
+        <p style="font-size:16.5px; line-height:1.7; color:#0B1526; font-weight:600; margin:0 0 12px;">Tell us what you need.</p>
+        <p style="font-size:16px; line-height:1.7; color:#5A6070; margin:0; max-width:46ch; text-wrap:pretty;">We work with manufacturers and suppliers to identify suitable options based on your product requirements, quantity and destination.</p>
+      </div>
+      <div style="padding:clamp(34px,4vw,56px) 0 clamp(34px,4vw,56px) clamp(24px,3vw,56px); border-bottom:1px solid #DCD8D0;">
+        <div style="font-family:'Material Symbols Outlined'; font-size:36px; line-height:1; color:#2E6BE6; margin-bottom:22px;">sync_alt</div>
+        <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:20px;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:13px; letter-spacing:0.1em; color:#B0AA9E;">02</span>
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(21px,2vw,27px); letter-spacing:-0.01em; margin:0;">Trading &amp; Supply</h3>
+        </div>
+
+        <p style="font-size:16px; line-height:1.7; color:#5A6070; margin:0; max-width:46ch; text-wrap:pretty;">We can support the commercial side of international purchasing, helping bring product, supplier and order requirements together through one point of contact.</p>
+      </div>
+      <div style="padding:clamp(34px,4vw,56px) clamp(24px,3vw,56px) clamp(34px,4vw,56px) 0; border-right:1px solid #DCD8D0;">
+        <div style="font-family:'Material Symbols Outlined'; font-size:36px; line-height:1; color:#2E6BE6; margin-bottom:22px;">local_shipping</div>
+        <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:20px;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:13px; letter-spacing:0.1em; color:#B0AA9E;">03</span>
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(21px,2vw,27px); letter-spacing:-0.01em; margin:0;">Freight &amp; Logistics</h3>
+        </div>
+
+        <p style="font-size:16px; line-height:1.7; color:#5A6070; margin:0; max-width:46ch; text-wrap:pretty;">Once your order is ready, we can coordinate the movement of goods by air or sea based on the product, quantity and destination.</p>
+      </div>
+      <div style="padding:clamp(34px,4vw,56px) 0 clamp(34px,4vw,56px) clamp(24px,3vw,56px);">
+        <div style="font-family:'Material Symbols Outlined'; font-size:36px; line-height:1; color:#2E6BE6; margin-bottom:22px;">receipt_long</div>
+        <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:20px;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:13px; letter-spacing:0.1em; color:#B0AA9E;">04</span>
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(21px,2vw,27px); letter-spacing:-0.01em; margin:0;">DDP Arrangements</h3>
+        </div>
+        <p style="font-size:16px; line-height:1.7; color:#5A6070; margin:0 0 12px; max-width:46ch; text-wrap:pretty;">For eligible product categories and destinations, duty-paid delivery arrangements may be available.</p>
+        <p style="font-size:16px; line-height:1.7; color:#5A6070; margin:0; max-width:46ch; text-wrap:pretty;">Availability is confirmed for each order based on the product, destination and applicable import requirements.</p>
+      </div>
+    </div>
+
+    <div style="padding-top:clamp(34px,4vw,56px); border-top:1px solid #DCD8D0;">
+      <a href="#contact" style="display:inline-flex; align-items:center; height:56px; padding:0 30px; background:#0B1526; color:#F6F4F0; font-family:Helvetica,Arial,sans-serif; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;" style-hover="background:#2E6BE6; color:#ffffff;">Request a Quote</a>
+    </div>
+  </div>
+</section>
+
+<section id="what-we-source" style="background:#EAE7E1; padding:clamp(72px,9vw,140px) 0;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px);">
+    <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(28px,5vw,80px); align-items:end; margin-bottom:clamp(40px,5vw,72px);" data-split="">
+      <div>
+        <div style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#2E6BE6; margin-bottom:22px;">Selected Sourcing Categories</div>
+        <h2 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(32px,4.2vw,58px); line-height:1.02; letter-spacing:-0.03em; margin:0;">Tell us what you need.<br><span style="color:#8A8478;">Not what you see in a catalogue.</span></h2>
+      </div>
+      <div>
+        <p style="font-size:17px; line-height:1.7; color:#3A4152; margin:0 0 14px; text-wrap:pretty;">We work across selected product categories and assess each requirement individually.</p>
+        <p style="font-size:17px; line-height:1.7; color:#0B1526; font-weight:600; margin:0;">Our current sourcing focus includes:</p>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(18px,2.2vw,26px); margin-bottom:clamp(16px,2vw,28px);" data-cat-grid="">
+      <article style="background:#F6F4F0; border:1px solid #D8D3CA; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.2s, box-shadow 0.2s;" style-hover="transform:translateY(-5px); box-shadow:0 16px 32px rgba(11,21,38,0.14); border-color:#2E6BE6;">
+        <div style="background:linear-gradient(135deg,#0F1B31,#0B1526); height:clamp(132px,12vw,168px); display:flex; align-items:center; justify-content:space-between; padding:22px 24px; position:relative; overflow:hidden;">
+          <image-slot id="cat-image-vape" shape="rect" placeholder="Category photo" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></image-slot>
+          <span style="position:absolute; top:16px; right:18px; font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.16em; color:#F6F4F0; z-index:1; text-shadow:0 1px 4px rgba(0,0,0,0.6);">01</span>
+        </div>
+        <div style="padding:clamp(22px,2.4vw,30px);">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:20px; letter-spacing:-0.01em; margin:0 0 12px;">Vape Products</h3>
+          <p style="font-size:15.5px; line-height:1.65; color:#5A6070; margin:0; text-wrap:pretty;">Disposables, pod systems, devices and e-liquids sourced to your market’s specification: puff count, nicotine strength, flavour range and compliant labelling. Business-to-business supply only.</p>
+        </div>
+      </article>
+      <article style="background:#F6F4F0; border:1px solid #D8D3CA; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.2s, box-shadow 0.2s;" style-hover="transform:translateY(-5px); box-shadow:0 16px 32px rgba(11,21,38,0.14); border-color:#2E6BE6;">
+        <div style="background:linear-gradient(135deg,#0F1B31,#0B1526); height:clamp(132px,12vw,168px); display:flex; align-items:center; justify-content:space-between; padding:22px 24px; position:relative; overflow:hidden;">
+          <image-slot id="cat-image-led" shape="rect" placeholder="Category photo" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" src="./chatgpt-image-sep-9-2026-11_49_54-pm-mtufb5iq-imen.png"></image-slot>
+          <span style="position:absolute; top:16px; right:18px; font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.16em; color:#F6F4F0; z-index:1; text-shadow:0 1px 4px rgba(0,0,0,0.6);">02</span>
+        </div>
+        <div style="padding:clamp(22px,2.4vw,30px);">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:20px; letter-spacing:-0.01em; margin:0 0 12px;">LED Lighting</h3>
+          <p style="font-size:15.5px; line-height:1.65; color:#5A6070; margin:0; text-wrap:pretty;">Panels, downlights, strip, floodlights and drivers, specified by wattage, colour temperature and certification for your destination market.</p>
+        </div>
+      </article>
+      <article style="background:#F6F4F0; border:1px solid #D8D3CA; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.2s, box-shadow 0.2s;" style-hover="transform:translateY(-5px); box-shadow:0 16px 32px rgba(11,21,38,0.14); border-color:#2E6BE6;">
+        <div style="background:linear-gradient(135deg,#0F1B31,#0B1526); height:clamp(132px,12vw,168px); display:flex; align-items:center; justify-content:space-between; padding:22px 24px; position:relative; overflow:hidden;">
+          <image-slot id="cat-image-toys" shape="rect" placeholder="Category photo" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></image-slot>
+          <span style="position:absolute; top:16px; right:18px; font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.16em; color:#F6F4F0; z-index:1; text-shadow:0 1px 4px rgba(0,0,0,0.6);">03</span>
+        </div>
+        <div style="padding:clamp(22px,2.4vw,30px);">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:20px; letter-spacing:-0.01em; margin:0 0 12px;">Toys</h3>
+          <p style="font-size:15.5px; line-height:1.65; color:#5A6070; margin:0; text-wrap:pretty;">Play, educational and novelty products sourced against your target age group, applicable safety standards and retail packaging requirements.</p>
+        </div>
+      </article>
+      <article style="background:#F6F4F0; border:1px solid #D8D3CA; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.2s, box-shadow 0.2s;" style-hover="transform:translateY(-5px); box-shadow:0 16px 32px rgba(11,21,38,0.14); border-color:#2E6BE6;">
+        <div style="background:linear-gradient(135deg,#0F1B31,#0B1526); height:clamp(132px,12vw,168px); display:flex; align-items:center; justify-content:space-between; padding:22px 24px; position:relative; overflow:hidden;">
+          <image-slot id="cat-image-furniture" shape="rect" placeholder="Category photo" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" src="./chatgpt-image-sep-10-2026-12_05_43-am-mtufvja0-howo.png"></image-slot>
+          <span style="position:absolute; top:16px; right:18px; font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.16em; color:#F6F4F0; z-index:1; text-shadow:0 1px 4px rgba(0,0,0,0.6);">04</span>
+        </div>
+        <div style="padding:clamp(22px,2.4vw,30px);">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:20px; letter-spacing:-0.01em; margin:0 0 12px;">Furniture</h3>
+          <p style="font-size:15.5px; line-height:1.65; color:#5A6070; margin:0; text-wrap:pretty;">Home, office and contract furniture sourced by material, finish and dimension, with volume-based freight costed into the quote.</p>
+        </div>
+      </article>
+    </div>
+
+    <div style="border:1px solid #D8D3CA; background:#F6F4F0; border-radius:6px; padding:clamp(26px,3vw,44px); display:grid; grid-template-columns:0.8fr 1.2fr; gap:clamp(20px,3vw,44px); align-items:center; margin-bottom:clamp(28px,3.5vw,52px);" data-split="">
+      <div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:20px; margin:0 0 10px;">Other Requirements</h3>
+        <p style="font-size:15.5px; line-height:1.65; color:#5A6070; margin:0; text-wrap:pretty;">We can also assess additional sourcing requirements across selected categories, including:</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <span style="display:inline-flex; align-items:center; gap:8px; border:1px solid #CFCAC1; background:#ffffff; padding:11px 18px 11px 14px; border-radius:20px; font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:#3A4152;"><span style="font-family:'Material Symbols Outlined'; font-size:15px; color:#2E6BE6;">add</span>Home Appliances</span>
+        <span style="display:inline-flex; align-items:center; gap:8px; border:1px solid #CFCAC1; background:#ffffff; padding:11px 18px 11px 14px; border-radius:20px; font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:#3A4152;"><span style="font-family:'Material Symbols Outlined'; font-size:15px; color:#2E6BE6;">add</span>Hardware &amp; Consumer Products</span>
+        <span style="display:inline-flex; align-items:center; gap:8px; border:1px solid #CFCAC1; background:#ffffff; padding:11px 18px 11px 14px; border-radius:20px; font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:#3A4152;"><span style="font-family:'Material Symbols Outlined'; font-size:15px; color:#2E6BE6;">add</span>Mobile &amp; Accessories</span>
+        <span style="display:inline-flex; align-items:center; gap:8px; border:1px solid #CFCAC1; background:#ffffff; padding:11px 18px 11px 14px; border-radius:20px; font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:#3A4152;"><span style="font-family:'Material Symbols Outlined'; font-size:15px; color:#2E6BE6;">add</span>Other Product Requirements</span>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; padding:clamp(28px,3.2vw,40px); background:#0B1526; border-radius:6px;">
+      <div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(22px,2.4vw,30px); letter-spacing:-0.02em; margin:0 0 8px; color:#F6F4F0;">Have a specific product in mind?</h3>
+        <p style="font-size:16px; line-height:1.65; color:#93A4BE; margin:0; max-width:56ch;">Send us the details. We will review the requirement and confirm whether we can support it.</p>
+      </div>
+      <a href="#contact" style="display:inline-flex; align-items:center; gap:10px; height:56px; padding:0 30px; background:#2E6BE6; color:#ffffff; font-family:Helvetica,Arial,sans-serif; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; white-space:nowrap;" style-hover="background:#5D9BFF;" data-cta-requirement="">Send Us Your Requirement<span style="font-family:'Material Symbols Outlined'; font-size:18px;">arrow_forward</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="brands" style="background:#F6F4F0; padding:clamp(72px,9vw,140px) 0;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px);">
+    <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(28px,5vw,80px); align-items:start; margin-bottom:clamp(36px,4.5vw,64px); padding-bottom:clamp(28px,3.5vw,48px); border-bottom:1px solid #DCD8D0;" data-split="">
+      <div>
+        <div style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#2E6BE6; margin-bottom:22px;">Brands We Work With</div>
+        <h2 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(32px,4.2vw,58px); line-height:1.02; letter-spacing:-0.03em; margin:0 0 22px; text-wrap:balance;">Established lines,<br><span style="color:#2E6BE6;">sourced direct.</span></h2>
+        <div>
+          <p style="font-size:17px; line-height:1.7; color:#3A4152; margin:0 0 14px; text-wrap:pretty;">We supply recognised vape brands alongside factory-direct lines in lighting, toys and furniture, working with manufacturers and authorised channels in mainland China and Hong Kong.</p>
+          <p style="font-size:17px; line-height:1.7; color:#0B1526; font-weight:600; margin:0;">Looking for a specific brand? Ask us and we will confirm availability for your market.</p>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px,1.4vw,18px); align-content:start;" data-brand-grid="">
+        <div style="border:1px solid #D8D3CA; background:#ffffff; aspect-ratio:1.7; display:flex; align-items:center; justify-content:center; padding:12px;">
+          <image-slot id="brand-logo-1" shape="rect" placeholder="Brand logo" style="width:70%; height:70%; object-fit:contain;"></image-slot>
+        </div>
+        <div style="border:1px solid #D8D3CA; background:#ffffff; aspect-ratio:1.7; display:flex; align-items:center; justify-content:center; padding:12px;">
+          <image-slot id="brand-logo-2" shape="rect" placeholder="Brand logo" style="width:70%; height:70%; object-fit:contain;"></image-slot>
+        </div>
+        <div style="border:1px solid #D8D3CA; background:#ffffff; aspect-ratio:1.7; display:flex; align-items:center; justify-content:center; padding:12px;">
+          <image-slot id="brand-logo-3" shape="rect" placeholder="Brand logo" style="width:70%; height:70%; object-fit:contain;"></image-slot>
+        </div>
+        <div style="border:1px solid #D8D3CA; background:#ffffff; aspect-ratio:1.7; display:flex; align-items:center; justify-content:center; padding:12px;">
+          <image-slot id="brand-logo-4" shape="rect" placeholder="Brand logo" style="width:70%; height:70%; object-fit:contain;"></image-slot>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#DCD8D0; border:1px solid #DCD8D0;" data-brandnote-grid="">
+      <div style="background:#F6F4F0; padding:clamp(24px,2.6vw,34px);">
+        <div style="font-family:'Material Symbols Outlined'; font-size:30px; line-height:1; color:#2E6BE6; margin-bottom:16px;">verified</div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:18px; margin:0 0 10px;">Genuine Product</h3>
+        <p style="font-size:15.5px; line-height:1.65; color:#5A6070; margin:0; text-wrap:pretty;">Brand-name goods are sourced through manufacturers or authorised channels, with documentation available on request.</p>
+      </div>
+      <div style="background:#F6F4F0; padding:clamp(24px,2.6vw,34px);">
+        <div style="font-family:'Material Symbols Outlined'; font-size:30px; line-height:1; color:#2E6BE6; margin-bottom:16px;">description</div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:18px; margin:0 0 10px;">Market Compliance</h3>
+        <p style="font-size:15.5px; line-height:1.65; color:#5A6070; margin:0; text-wrap:pretty;">For regulated categories such as vape, we confirm labelling, nicotine limits and required certification against your destination before shipping.</p>
+      </div>
+      <div style="background:#F6F4F0; padding:clamp(24px,2.6vw,34px);">
+        <div style="font-family:'Material Symbols Outlined'; font-size:30px; line-height:1; color:#2E6BE6; margin-bottom:16px;">badge</div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:18px; margin:0 0 10px;">Own Brand &amp; OEM</h3>
+        <p style="font-size:15.5px; line-height:1.65; color:#5A6070; margin:0; text-wrap:pretty;">Where a factory allows it, we can arrange your own branding, artwork and packaging on the products we source.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" style="background:#0B1526; color:#F6F4F0; padding:clamp(72px,9vw,140px) 0;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px);">
+    <div style="max-width:840px; margin-bottom:clamp(48px,6vw,86px);">
+      <div style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#8FB3F2; margin-bottom:22px;">Our Process</div>
+      <h2 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(32px,4.2vw,58px); line-height:1.02; letter-spacing:-0.03em; margin:0;">A clear route from requirement to delivery.</h2>
+    </div>
+
+    <ol style="list-style:none; margin:0; padding:0; position:relative;">
+      <li style="display:grid; grid-template-columns:132px 1fr; gap:clamp(20px,3vw,48px); padding:clamp(26px,3vw,42px) 0; border-top:1px solid #1E2C43; align-items:start;" data-step="">
+        <div style="display:flex; align-items:center; gap:20px; position:relative;">
+          <span style="position:relative; z-index:1; flex:none; width:11px; height:11px; border-radius:50%; background:#2E6BE6; box-shadow:0 0 0 6px #0B1526, 0 0 0 7px #1E2C43;"></span>
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(30px,3.4vw,46px); line-height:1; letter-spacing:-0.04em; color:#2E6BE6;">01</span>
+        </div>
+        <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(12px,3vw,48px);" data-step-body="">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(18px,1.7vw,23px); letter-spacing:-0.01em; margin:0;">Send Your Requirement</h3>
+          <p style="font-size:16px; line-height:1.7; color:#93A4BE; margin:0; text-wrap:pretty;">Tell us what you are looking for, how much you need and where the goods need to go.</p>
+        </div>
+      </li>
+      <li style="display:grid; grid-template-columns:132px 1fr; gap:clamp(20px,3vw,48px); padding:clamp(26px,3vw,42px) 0; border-top:1px solid #1E2C43; align-items:start;" data-step="">
+        <div style="display:flex; align-items:center; gap:20px; position:relative;">
+          <span style="position:relative; z-index:1; flex:none; width:11px; height:11px; border-radius:50%; background:#2E6BE6; box-shadow:0 0 0 6px #0B1526, 0 0 0 7px #1E2C43;"></span>
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(30px,3.4vw,46px); line-height:1; letter-spacing:-0.04em; color:#2E6BE6;">02</span>
+        </div>
+        <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(12px,3vw,48px);" data-step-body="">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(18px,1.7vw,23px); letter-spacing:-0.01em; margin:0;">We Review the Details</h3>
+          <p style="font-size:16px; line-height:1.7; color:#93A4BE; margin:0; text-wrap:pretty;">We assess the product, quantity, specifications and destination to understand your requirements.</p>
+        </div>
+      </li>
+      <li style="display:grid; grid-template-columns:132px 1fr; gap:clamp(20px,3vw,48px); padding:clamp(26px,3vw,42px) 0; border-top:1px solid #1E2C43; align-items:start;" data-step="">
+        <div style="display:flex; align-items:center; gap:20px; position:relative;">
+          <span style="position:relative; z-index:1; flex:none; width:11px; height:11px; border-radius:50%; background:#2E6BE6; box-shadow:0 0 0 6px #0B1526, 0 0 0 7px #1E2C43;"></span>
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(30px,3.4vw,46px); line-height:1; letter-spacing:-0.04em; color:#2E6BE6;">03</span>
+        </div>
+        <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(12px,3vw,48px);" data-step-body="">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(18px,1.7vw,23px); letter-spacing:-0.01em; margin:0;">We Explore Suitable Options</h3>
+          <p style="font-size:16px; line-height:1.7; color:#93A4BE; margin:0; text-wrap:pretty;">We work with relevant manufacturers and suppliers to identify suitable sourcing options.</p>
+        </div>
+      </li>
+      <li style="display:grid; grid-template-columns:132px 1fr; gap:clamp(20px,3vw,48px); padding:clamp(26px,3vw,42px) 0; border-top:1px solid #1E2C43; align-items:start;" data-step="">
+        <div style="display:flex; align-items:center; gap:20px; position:relative;">
+          <span style="position:relative; z-index:1; flex:none; width:11px; height:11px; border-radius:50%; background:#2E6BE6; box-shadow:0 0 0 6px #0B1526, 0 0 0 7px #1E2C43;"></span>
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(30px,3.4vw,46px); line-height:1; letter-spacing:-0.04em; color:#2E6BE6;">04</span>
+        </div>
+        <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(12px,3vw,48px);" data-step-body="">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(18px,1.7vw,23px); letter-spacing:-0.01em; margin:0;">We Confirm the Commercial Details</h3>
+          <p style="font-size:16px; line-height:1.7; color:#93A4BE; margin:0; text-wrap:pretty;">Product specifications, quantities, pricing and other relevant requirements are discussed before the order moves forward.</p>
+        </div>
+      </li>
+      <li style="display:grid; grid-template-columns:132px 1fr; gap:clamp(20px,3vw,48px); padding:clamp(26px,3vw,42px) 0; border-top:1px solid #1E2C43; align-items:start;" data-step="">
+        <div style="display:flex; align-items:center; gap:20px; position:relative;">
+          <span style="position:relative; z-index:1; flex:none; width:11px; height:11px; border-radius:50%; background:#2E6BE6; box-shadow:0 0 0 6px #0B1526, 0 0 0 7px #1E2C43;"></span>
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(30px,3.4vw,46px); line-height:1; letter-spacing:-0.04em; color:#2E6BE6;">05</span>
+        </div>
+        <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(12px,3vw,48px);" data-step-body="">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(18px,1.7vw,23px); letter-spacing:-0.01em; margin:0;">The Order Is Confirmed</h3>
+          <p style="font-size:16px; line-height:1.7; color:#93A4BE; margin:0; text-wrap:pretty;">Once the relevant details are agreed, the order can proceed.</p>
+        </div>
+      </li>
+      <li style="display:grid; grid-template-columns:132px 1fr; gap:clamp(20px,3vw,48px); padding:clamp(26px,3vw,42px) 0; border-top:1px solid #1E2C43; align-items:start;" data-step="">
+        <div style="display:flex; align-items:center; gap:20px; position:relative;">
+          <span style="position:relative; z-index:1; flex:none; width:11px; height:11px; border-radius:50%; background:#2E6BE6; box-shadow:0 0 0 6px #0B1526, 0 0 0 7px #1E2C43;"></span>
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(30px,3.4vw,46px); line-height:1; letter-spacing:-0.04em; color:#2E6BE6;">06</span>
+        </div>
+        <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(12px,3vw,48px);" data-step-body="">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(18px,1.7vw,23px); letter-spacing:-0.01em; margin:0;">Production Is Coordinated</h3>
+          <p style="font-size:16px; line-height:1.7; color:#93A4BE; margin:0; text-wrap:pretty;">We remain involved while the supplier prepares the goods for shipment.</p>
+        </div>
+      </li>
+      <li style="display:grid; grid-template-columns:132px 1fr; gap:clamp(20px,3vw,48px); padding:clamp(26px,3vw,42px) 0; border-top:1px solid #1E2C43; border-bottom:1px solid #1E2C43; align-items:start;" data-step="">
+        <div style="display:flex; align-items:center; gap:20px; position:relative;">
+          <span style="position:relative; z-index:1; flex:none; width:11px; height:11px; border-radius:50%; background:#2E6BE6; box-shadow:0 0 0 6px #0B1526, 0 0 0 7px #1E2C43;"></span>
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(30px,3.4vw,46px); line-height:1; letter-spacing:-0.04em; color:#C79A2E;">07</span>
+        </div>
+        <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(12px,3vw,48px);" data-step-body="">
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(18px,1.7vw,23px); letter-spacing:-0.01em; margin:0;">Freight and Delivery</h3>
+          <p style="font-size:16px; line-height:1.7; color:#93A4BE; margin:0; text-wrap:pretty;">We coordinate the agreed shipping arrangement through to the destination.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div style="padding-top:clamp(34px,4vw,56px);">
+      <a href="#contact" style="display:inline-flex; align-items:center; height:56px; padding:0 30px; background:#2E6BE6; color:#ffffff; font-family:Helvetica,Arial,sans-serif; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;" style-hover="background:#F6F4F0; color:#0B1526;">Start Your Enquiry</a>
+    </div>
+  </div>
+</section>
+
+<section id="why-sky-star" style="background:#F6F4F0; padding:clamp(72px,9vw,140px) 0;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px);">
+    <div style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#2E6BE6; margin-bottom:22px;">Why Work With Us</div>
+    <h2 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(32px,4.2vw,58px); line-height:1.02; letter-spacing:-0.03em; margin:0 0 clamp(44px,5vw,76px); max-width:18ch;">A simpler way to manage international sourcing.</h2>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#DCD8D0; border:1px solid #DCD8D0;" data-why-grid="">
+      <div style="background:#F6F4F0; padding:clamp(30px,3.4vw,48px);">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.18em; color:#2E6BE6;">01</span>
+          <span style="flex:1; height:1px; background:#DCD8D0;"></span>
+        </div>
+        <div style="font-family:'Material Symbols Outlined'; font-size:34px; line-height:1; color:#2E6BE6; margin-bottom:20px;">hub</div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(19px,1.8vw,23px); letter-spacing:-0.015em; margin:0 0 12px;">One Point of Contact</h3>
+        <p style="font-size:16px; line-height:1.7; color:#5A6070; margin:0; text-wrap:pretty;">Rather than managing separate conversations for sourcing, purchasing and freight, we bring the process together through one point of contact.</p>
+      </div>
+      <div style="background:#F6F4F0; padding:clamp(30px,3.4vw,48px);">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.18em; color:#2E6BE6;">02</span>
+          <span style="flex:1; height:1px; background:#DCD8D0;"></span>
+        </div>
+        <div style="font-family:'Material Symbols Outlined'; font-size:34px; line-height:1; color:#2E6BE6; margin-bottom:20px;">tune</div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(19px,1.8vw,23px); letter-spacing:-0.015em; margin:0 0 12px;">Built Around Your Requirement</h3>
+        <p style="font-size:16px; line-height:1.7; color:#5A6070; margin:0; text-wrap:pretty;">We assess what you need rather than asking you to select from a fixed product catalogue.</p>
+      </div>
+      <div style="background:#F6F4F0; padding:clamp(30px,3.4vw,48px);">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.18em; color:#2E6BE6;">03</span>
+          <span style="flex:1; height:1px; background:#DCD8D0;"></span>
+        </div>
+        <div style="font-family:'Material Symbols Outlined'; font-size:34px; line-height:1; color:#2E6BE6; margin-bottom:20px;">route</div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(19px,1.8vw,23px); letter-spacing:-0.015em; margin:0 0 12px;">Sourcing and Freight Together</h3>
+        <p style="font-size:16px; line-height:1.7; color:#5A6070; margin:0; text-wrap:pretty;">We can support the process beyond supplier selection, including coordination of the shipment to your destination.</p>
+      </div>
+      <div style="background:#F6F4F0; padding:clamp(30px,3.4vw,48px);">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.18em; color:#2E6BE6;">04</span>
+          <span style="flex:1; height:1px; background:#DCD8D0;"></span>
+        </div>
+        <div style="font-family:'Material Symbols Outlined'; font-size:34px; line-height:1; color:#2E6BE6; margin-bottom:20px;">domain</div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(19px,1.8vw,23px); letter-spacing:-0.015em; margin:0 0 12px;">Hong Kong–Registered</h3>
+        <p style="font-size:16px; line-height:1.7; color:#5A6070; margin:0; text-wrap:pretty;">Sky Star is a Hong Kong–registered trading and sourcing company working with international businesses.</p>
+      </div>
+      <div style="background:#F6F4F0; padding:clamp(30px,3.4vw,48px);">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.18em; color:#2E6BE6;">05</span>
+          <span style="flex:1; height:1px; background:#DCD8D0;"></span>
+        </div>
+        <div style="font-family:'Material Symbols Outlined'; font-size:34px; line-height:1; color:#2E6BE6; margin-bottom:20px;">widgets</div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(19px,1.8vw,23px); letter-spacing:-0.015em; margin:0 0 12px;">Flexible Sourcing Capability</h3>
+        <p style="font-size:16px; line-height:1.7; color:#5A6070; margin:0; text-wrap:pretty;">Beyond our core categories, we can assess additional product requirements individually.</p>
+      </div>
+      <div style="background:#0B1526; color:#F6F4F0; padding:clamp(30px,3.4vw,48px);">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.18em; color:#8FB3F2;">06</span>
+          <span style="flex:1; height:1px; background:#1E2C43;"></span>
+        </div>
+        <div style="font-family:'Material Symbols Outlined'; font-size:34px; line-height:1; color:#5D9BFF; margin-bottom:20px;">linear_scale</div>
+        <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(19px,1.8vw,23px); letter-spacing:-0.015em; margin:0 0 12px;">A Clearer Process</h3>
+        <p style="font-size:16px; line-height:1.7; color:#C3CBD8; margin:0; text-wrap:pretty;">We help bring the different stages of international purchasing together so there is a clearer route from requirement to delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:#EAE7E1; padding:clamp(72px,9vw,140px) 0;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px);">
+    <div style="display:grid; grid-template-columns:0.92fr 1.08fr; align-items:stretch; border:1px solid #D8D3CA;" data-split="">
+      <div style="background:#0B1526; color:#F6F4F0; padding:clamp(32px,4vw,64px); display:flex; flex-direction:column; justify-content:space-between; gap:clamp(40px,5vw,72px); position:relative; overflow:hidden;">
+        <div style="position:absolute; inset:0; background-image:linear-gradient(to right,rgba(147,164,190,0.10) 1px,transparent 1px); background-size:25% 100%;"></div>
+        <div style="position:relative;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:30px;">
+            <span style="width:36px; height:1px; background:#2E6BE6;"></span>
+            <span style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#8FB3F2;">About Sky Star</span>
+          </div>
+          <h2 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(32px,4.4vw,64px); line-height:0.98; letter-spacing:-0.035em; margin:0;">We are not a manufacturer.<br><span style="color:#93A4BE;">We help you find the right one.</span></h2>
+        </div>
+        <div style="position:relative;">
+          <p style="font-size:16.5px; line-height:1.75; color:#C3CBD8; margin:0 0 20px; max-width:40ch;">In both cases, the process starts with the same thing:</p>
+          <div style="border-top:1px solid #2E6BE6; padding-top:20px;">
+            <div style="font-family:Helvetica,Arial,sans-serif; font-size:10.5px; letter-spacing:0.22em; text-transform:uppercase; color:#8FB3F2; margin-bottom:14px;">The starting point</div>
+            <span style="display:block; font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(30px,3.6vw,54px); line-height:0.96; letter-spacing:-0.03em; text-transform:uppercase;">Your requirement.</span>
+          </div>
+        </div>
+      </div>
+      <div style="background:#F6F4F0; padding:clamp(32px,4vw,64px);">
+        <div style="display:grid; grid-template-columns:1fr; gap:0;" data-split="">
+          <div>
+            <p style="font-size:17px; line-height:1.75; color:#3A4152; margin:0 0 18px;">Sky Star is a Hong Kong–registered trading and sourcing company.</p>
+            <p style="font-size:17px; line-height:1.75; color:#3A4152; margin:0 0 28px; text-wrap:pretty;">We work with businesses that want a more straightforward way to source products from Asia without managing every part of the process alone.</p>
+            <blockquote style="margin:0 0 28px; padding:0 0 0 22px; border-left:2px solid #0B1526;">
+              <p style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(22px,2.4vw,30px); line-height:1.2; letter-spacing:-0.02em; color:#0B1526; margin:0;">We do not own factories.</p>
+            </blockquote>
+            <p style="font-size:17px; line-height:1.75; color:#3A4152; margin:0 0 32px; text-wrap:pretty;">We work with manufacturers and suppliers across selected product categories and assess each requirement individually.</p>
+          </div>
+          <div>
+            <div style="display:grid; gap:14px; padding:28px 0; border-top:1px solid #D8D3CA; border-bottom:1px solid #D8D3CA; margin-bottom:28px;">
+              <div style="display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start;">
+                <span style="width:7px; height:7px; margin-top:10px; background:#2E6BE6;"></span>
+                <p style="font-size:17px; line-height:1.75; color:#3A4152; margin:0;">Sometimes a buyer knows exactly what they need.</p>
+              </div>
+              <div style="display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start;">
+                <span style="width:7px; height:7px; margin-top:10px; background:#C79A2E;"></span>
+                <p style="font-size:17px; line-height:1.75; color:#3A4152; margin:0; text-wrap:pretty;">Sometimes they need help finding the right product, supplier or sourcing approach.</p>
+              </div>
+            </div>
+            <p style="font-size:17px; line-height:1.75; color:#3A4152; margin:0 0 32px; text-wrap:pretty;">Tell us what you need, where it needs to go and what matters to you. We will review the details and confirm how we can help.</p>
+            <a href="#contact" style="display:inline-flex; align-items:center; height:56px; padding:0 30px; background:#0B1526; color:#F6F4F0; font-family:Helvetica,Arial,sans-serif; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;" style-hover="background:#2E6BE6; color:#ffffff;">Discuss Your Requirement</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:#F6F4F0; padding:clamp(72px,9vw,140px) 0;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px); display:grid; grid-template-columns:0.6fr 1.4fr; gap:clamp(28px,5vw,80px); align-items:start;" data-split="">
+    <div>
+      <div style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#2E6BE6; margin-bottom:22px;">FAQ</div>
+      <h2 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(30px,3.4vw,44px); line-height:1.04; letter-spacing:-0.03em; margin:0;">Questions we are usually asked.</h2>
+    </div>
+    <div>
+      <div style="border-top:1px solid #DCD8D0;">
+        <button type="button" onClick="{{ t0 }}" aria-expanded="{{ o0 }}" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 0; background:transparent; border:none; text-align:left; cursor:pointer; color:#0B1526;" style-hover="color:#2E6BE6;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:600; font-size:clamp(17px,1.6vw,21px); letter-spacing:-0.01em;">What products can Sky Star source?</span>
+          <span style="flex:none; width:34px; height:34px; border:1px solid #CFCAC1; display:grid; place-items:center; font-family:Helvetica,Arial,sans-serif; font-size:15px;">{{ s0 }}</span>
+        </button>
+        <sc-if value="{{ o0 }}"><p style="margin:0; padding:0 clamp(0px,6vw,90px) 30px 0; font-size:16.5px; line-height:1.75; color:#5A6070; max-width:70ch; text-wrap:pretty;">We work across selected product categories and can assess additional sourcing requirements individually. Send us the product details, quantity and destination, and we will review whether we can support your requirement.</p></sc-if>
+      </div>
+      <div style="border-top:1px solid #DCD8D0;">
+        <button type="button" onClick="{{ t1 }}" aria-expanded="{{ o1 }}" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 0; background:transparent; border:none; text-align:left; cursor:pointer; color:#0B1526;" style-hover="color:#2E6BE6;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:600; font-size:clamp(17px,1.6vw,21px); letter-spacing:-0.01em;">Can you source a product that is not listed on the website?</span>
+          <span style="flex:none; width:34px; height:34px; border:1px solid #CFCAC1; display:grid; place-items:center; font-family:Helvetica,Arial,sans-serif; font-size:15px;">{{ s1 }}</span>
+        </button>
+        <sc-if value="{{ o1 }}"><p style="margin:0; padding:0 clamp(0px,6vw,90px) 30px 0; font-size:16.5px; line-height:1.75; color:#5A6070; max-width:70ch; text-wrap:pretty;">Yes. Our website shows selected sourcing categories, but we assess additional product requirements individually.</p></sc-if>
+      </div>
+      <div style="border-top:1px solid #DCD8D0;">
+        <button type="button" onClick="{{ t2 }}" aria-expanded="{{ o2 }}" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 0; background:transparent; border:none; text-align:left; cursor:pointer; color:#0B1526;" style-hover="color:#2E6BE6;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:600; font-size:clamp(17px,1.6vw,21px); letter-spacing:-0.01em;">Can you help if I already have a supplier?</span>
+          <span style="flex:none; width:34px; height:34px; border:1px solid #CFCAC1; display:grid; place-items:center; font-family:Helvetica,Arial,sans-serif; font-size:15px;">{{ s2 }}</span>
+        </button>
+        <sc-if value="{{ o2 }}"><p style="margin:0; padding:0 clamp(0px,6vw,90px) 30px 0; font-size:16.5px; line-height:1.75; color:#5A6070; max-width:70ch; text-wrap:pretty;">Depending on your requirements, we may be able to support other parts of the process, including trading and freight coordination.</p></sc-if>
+      </div>
+      <div style="border-top:1px solid #DCD8D0;">
+        <button type="button" onClick="{{ t3 }}" aria-expanded="{{ o3 }}" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 0; background:transparent; border:none; text-align:left; cursor:pointer; color:#0B1526;" style-hover="color:#2E6BE6;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:600; font-size:clamp(17px,1.6vw,21px); letter-spacing:-0.01em;">Do you arrange air and sea freight?</span>
+          <span style="flex:none; width:34px; height:34px; border:1px solid #CFCAC1; display:grid; place-items:center; font-family:Helvetica,Arial,sans-serif; font-size:15px;">{{ s3 }}</span>
+        </button>
+        <sc-if value="{{ o3 }}"><p style="margin:0; padding:0 clamp(0px,6vw,90px) 30px 0; font-size:16.5px; line-height:1.75; color:#5A6070; max-width:70ch; text-wrap:pretty;">We can coordinate air and sea freight based on the product, quantity, destination and delivery requirements.</p></sc-if>
+      </div>
+      <div style="border-top:1px solid #DCD8D0;">
+        <button type="button" onClick="{{ t4 }}" aria-expanded="{{ o4 }}" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 0; background:transparent; border:none; text-align:left; cursor:pointer; color:#0B1526;" style-hover="color:#2E6BE6;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:600; font-size:clamp(17px,1.6vw,21px); letter-spacing:-0.01em;">Is DDP available?</span>
+          <span style="flex:none; width:34px; height:34px; border:1px solid #CFCAC1; display:grid; place-items:center; font-family:Helvetica,Arial,sans-serif; font-size:15px;">{{ s4 }}</span>
+        </button>
+        <sc-if value="{{ o4 }}"><p style="margin:0; padding:0 clamp(0px,6vw,90px) 30px 0; font-size:16.5px; line-height:1.75; color:#5A6070; max-width:70ch; text-wrap:pretty;">DDP arrangements may be available for eligible product categories and destinations. Availability depends on the product and applicable import requirements and is confirmed for each order.</p></sc-if>
+      </div>
+      <div style="border-top:1px solid #DCD8D0;">
+        <button type="button" onClick="{{ t5 }}" aria-expanded="{{ o5 }}" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 0; background:transparent; border:none; text-align:left; cursor:pointer; color:#0B1526;" style-hover="color:#2E6BE6;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:600; font-size:clamp(17px,1.6vw,21px); letter-spacing:-0.01em;">What do you need to review my requirement?</span>
+          <span style="flex:none; width:34px; height:34px; border:1px solid #CFCAC1; display:grid; place-items:center; font-family:Helvetica,Arial,sans-serif; font-size:15px;">{{ s5 }}</span>
+        </button>
+        <sc-if value="{{ o5 }}"><p style="margin:0; padding:0 clamp(0px,6vw,90px) 30px 0; font-size:16.5px; line-height:1.75; color:#5A6070; max-width:70ch; text-wrap:pretty;">The product details, required quantity and destination are a good starting point. Product specifications, images, links or reference files can also help us assess the requirement.</p></sc-if>
+      </div>
+      <div style="border-top:1px solid #DCD8D0; border-bottom:1px solid #DCD8D0;">
+        <button type="button" onClick="{{ t6 }}" aria-expanded="{{ o6 }}" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 0; background:transparent; border:none; text-align:left; cursor:pointer; color:#0B1526;" style-hover="color:#2E6BE6;">
+          <span style="font-family:Helvetica,Arial,sans-serif; font-weight:600; font-size:clamp(17px,1.6vw,21px); letter-spacing:-0.01em;">Can I contact you before requesting a quote?</span>
+          <span style="flex:none; width:34px; height:34px; border:1px solid #CFCAC1; display:grid; place-items:center; font-family:Helvetica,Arial,sans-serif; font-size:15px;">{{ s6 }}</span>
+        </button>
+        <sc-if value="{{ o6 }}"><p style="margin:0; padding:0 clamp(0px,6vw,90px) 30px 0; font-size:16.5px; line-height:1.75; color:#5A6070; max-width:70ch; text-wrap:pretty;">Yes. If you would prefer to discuss your requirement first, you can contact us by email or WhatsApp.</p></sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:#0B1526; color:#F6F4F0; padding:clamp(72px,9vw,140px) 0;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px); display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(40px,5vw,88px); align-items:start;" data-split="">
+    <div>
+      <div style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#8FB3F2; margin-bottom:22px;">Let's start with your requirement</div>
+      <h2 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(32px,3.8vw,54px); line-height:1.0; letter-spacing:-0.035em; margin:0 0 22px;">Tell us what you need.</h2>
+      <p style="font-size:16px; line-height:1.65; color:#C3CBD8; margin:0 0 12px; max-width:46ch; text-wrap:pretty;">Whether you have a specific product requirement, want to discuss sourcing options or need support with freight, send us the details.</p>
+      <p style="font-size:16px; line-height:1.65; color:#C3CBD8; margin:0 0 12px; max-width:46ch; text-wrap:pretty;">Tell us what you are looking for, how much you need and where it needs to go.</p>
+      <p style="font-size:16px; line-height:1.65; color:#C3CBD8; margin:0 0 28px; max-width:46ch; text-wrap:pretty;">We will review your enquiry and get back to you with the next steps.</p>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; padding-top:22px; border-top:1px solid #1E2C43; margin-bottom:26px;">
+        <p style="font-family:Helvetica,Arial,sans-serif; font-weight:600; font-size:17px; margin:0;">Prefer to speak with us directly?</p>
+        <a href="#contact" style="display:inline-flex; align-items:center; height:48px; padding:0 22px; border:1px solid #35415A; color:#F6F4F0; font-family:Helvetica,Arial,sans-serif; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;" style-hover="border-color:#F6F4F0;"><img src="uploads/pasted-1788470446426-0.png" alt="" style="width:20px; height:20px; margin-right:12px; display:block; flex:none;">Chat With Us on WhatsApp</a>
+      </div>
+
+      <div style="padding-top:22px; border-top:1px solid #1E2C43;">
+        <div style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#8FB3F2; margin-bottom:18px;">Contact Details</div>
+        <div style="display:grid; gap:1px; background:#1E2C43; border-top:1px solid #1E2C43; border-bottom:1px solid #1E2C43;" data-contact-grid="">
+          <div style="display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:center; background:#0B1526; padding:16px 0;">
+            <div style="width:26px; height:26px; margin-left:4px; display:grid; place-items:center; font-family:'Material Symbols Outlined'; font-size:24px; line-height:1; color:#5D9BFF;">mail</div>
+            <div>
+              <div style="font-family:Helvetica,Arial,sans-serif; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#93A4BE; margin-bottom:4px;">Email</div>
+              <div style="font-size:15.5px; line-height:1.5; color:#F6F4F0;">[TBC: Business Email]</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:center; background:#0B1526; padding:16px 0;">
+            <div style="width:26px; height:26px; margin-left:4px; display:grid; place-items:center; font-family:'Material Symbols Outlined'; font-size:24px; line-height:1; color:#5D9BFF;">call</div>
+            <div>
+              <div style="font-family:Helvetica,Arial,sans-serif; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#93A4BE; margin-bottom:4px;">Phone / WhatsApp</div>
+              <div style="font-size:15.5px; line-height:1.5; color:#F6F4F0;">[TBC: Contact Number]</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:center; background:#0B1526; padding:16px 0;">
+            <div style="width:26px; height:26px; margin-left:4px; display:grid; place-items:center; font-family:'Material Symbols Outlined'; font-size:24px; line-height:1; color:#5D9BFF;">location_on</div>
+            <div>
+              <div style="font-family:Helvetica,Arial,sans-serif; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#93A4BE; margin-bottom:4px;">Hong Kong Office</div>
+              <div style="font-size:15.5px; line-height:1.5; color:#F6F4F0;">[TBC: Registered Address]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#F6F4F0; color:#0B1526; padding:clamp(24px,2.8vw,40px);">
+      <sc-if value="{{ sent }}">
+        <div style="min-height:420px; display:flex; flex-direction:column; justify-content:center;">
+          <div style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#2E6BE6; margin-bottom:18px;">Requirement Received</div>
+          <h3 style="font-family:Helvetica,Arial,sans-serif; font-weight:700; font-size:clamp(26px,2.8vw,38px); line-height:1.05; letter-spacing:-0.02em; margin:0 0 16px;">Thank you, we have your details.</h3>
+          <p style="font-size:16.5px; line-height:1.7; color:#5A6070; margin:0 0 28px; max-width:46ch;">We will review your enquiry and get back to you with the next steps.</p>
+          <button type="button" onClick="{{ reset }}" style="align-self:flex-start; height:52px; padding:0 26px; background:transparent; border:1px solid #CFCAC1; color:#0B1526; font-family:Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; cursor:pointer;" style-hover="border-color:#0B1526;">Send Another</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submit }}">
+        <div style="font-family:Helvetica,Arial,sans-serif; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#2E6BE6; margin-bottom:8px;">Send Us Your Requirement</div>
+        <div style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#8A8478; padding-bottom:10px; border-bottom:1px solid #DCD8D0; margin-bottom:18px;">Your Details</div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;" data-form-row="">
+          <label style="display:block;">
+            <span style="display:block; font-size:13.5px; font-weight:600; letter-spacing:0.01em; margin-bottom:8px;">Full Name<span style="color:#2E6BE6;">*</span></span>
+            <input type="text" required="" placeholder="Enter your full name" style="width:100%; height:46px; padding:0 13px; background:#ffffff; border:1px solid #CFCAC1; color:#0B1526; font-size:15.5px;" style-focus="border-color:#2E6BE6;">
+          </label>
+          <label style="display:block;">
+            <span style="display:block; font-size:12.5px; font-weight:600; letter-spacing:0.02em; margin-bottom:6px;">Company Name<span style="color:#2E6BE6;">*</span></span>
+            <input type="text" required="" placeholder="Enter your company name" style="width:100%; height:46px; padding:0 13px; background:#ffffff; border:1px solid #CFCAC1; color:#0B1526; font-size:15.5px;" style-focus="border-color:#2E6BE6;">
+          </label>
+          <label style="display:block;">
+            <span style="display:block; font-size:12.5px; font-weight:600; letter-spacing:0.02em; margin-bottom:6px;">Business Email<span style="color:#2E6BE6;">*</span></span>
+            <input type="email" required="" placeholder="Enter your business email address" style="width:100%; height:46px; padding:0 13px; background:#ffffff; border:1px solid #CFCAC1; color:#0B1526; font-size:15.5px;" style-focus="border-color:#2E6BE6;">
+          </label>
+          <label style="display:block;">
+            <span style="display:block; font-size:12.5px; font-weight:600; letter-spacing:0.02em; margin-bottom:6px;">Phone / WhatsApp Number</span>
+            <input type="tel" placeholder="Optional" style="width:100%; height:46px; padding:0 13px; background:#ffffff; border:1px solid #CFCAC1; color:#0B1526; font-size:15.5px;" style-focus="border-color:#2E6BE6;">
+          </label>
+        </div>
+
+        <div style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#8A8478; padding-bottom:10px; border-bottom:1px solid #DCD8D0; margin:24px 0 18px;">Your Requirement</div>
+
+        <label style="display:block; margin-bottom:16px;">
+          <span style="display:block; font-size:12.5px; font-weight:600; letter-spacing:0.02em; margin-bottom:6px;">What are you looking for?<span style="color:#2E6BE6;">*</span></span>
+          <textarea required="" rows="2" placeholder="Tell us about the product or service you need" style="width:100%; padding:14px; background:#ffffff; border:1px solid #CFCAC1; color:#0B1526; font-size:15.5px; line-height:1.6; resize:vertical;" style-focus="border-color:#2E6BE6;"></textarea>
+        </label>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;" data-form-row="">
+          <label style="display:block;">
+            <span style="display:block; font-size:12.5px; font-weight:600; letter-spacing:0.02em; margin-bottom:6px;">Quantity Required<span style="color:#2E6BE6;">*</span></span>
+            <input type="text" required="" placeholder="Enter the quantity required" style="width:100%; height:46px; padding:0 13px; background:#ffffff; border:1px solid #CFCAC1; color:#0B1526; font-size:15.5px;" style-focus="border-color:#2E6BE6;">
+          </label>
+          <label style="display:block;">
+            <span style="display:block; font-size:12.5px; font-weight:600; letter-spacing:0.02em; margin-bottom:6px;">Destination Country<span style="color:#2E6BE6;">*</span></span>
+            <input type="text" required="" placeholder="Where do the goods need to be delivered?" style="width:100%; height:46px; padding:0 13px; background:#ffffff; border:1px solid #CFCAC1; color:#0B1526; font-size:15.5px;" style-focus="border-color:#2E6BE6;">
+          </label>
+        </div>
+
+        <label style="display:block; margin-bottom:16px;">
+          <span style="display:block; font-size:12.5px; font-weight:600; letter-spacing:0.02em; margin-bottom:6px;">Additional Information</span>
+          <textarea rows="2" placeholder="Optional: add specifications, product links or any other useful details" style="width:100%; padding:14px; background:#ffffff; border:1px solid #CFCAC1; color:#0B1526; font-size:15.5px; line-height:1.6; resize:vertical;" style-focus="border-color:#2E6BE6;"></textarea>
+        </label>
+
+        <div style="margin-bottom:18px;">
+          <span style="display:block; font-size:12.5px; font-weight:600; letter-spacing:0.02em; margin-bottom:6px;">Upload a File</span>
+          <label style="display:flex; align-items:center; gap:14px; min-height:46px; padding:6px 10px 6px 6px; background:#ffffff; border:1px dashed #CFCAC1; cursor:pointer;" style-hover="border-color:#2E6BE6;">
+            <span style="flex:none; display:inline-flex; align-items:center; height:34px; padding:0 14px; background:#EAE7E1; font-family:Helvetica,Arial,sans-serif; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase;">Choose File</span>
+            <span style="font-size:13.5px; line-height:1.4; color:#5A6070;">Optional: upload a product specification, image or reference document</span>
+            <input type="file" onChange="{{ pickFile }}" style="display:none;">
+          </label>
+          <p style="margin:8px 0 0; font-size:12.5px; color:#8A8478;">{{ fileNote }}</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; padding-top:18px; border-top:1px solid #DCD8D0;" data-form-row="">
+          <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+            <input type="checkbox" required="" style="width:20px; height:20px; margin-top:1px; accent-color:#2E6BE6; flex:none;">
+            <span style="font-size:13.5px; line-height:1.55; color:#3A4152;">I agree to Sky Star contacting me about my enquiry and handling my information in accordance with the <a href="#contact" style="color:#2E6BE6; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a>.</span>
+          </label>
+          <button type="submit" style="height:56px; padding:0 30px; background:#0B1526; color:#F6F4F0; border:none; font-family:Helvetica,Arial,sans-serif; font-size:14px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; cursor:pointer; white-space:nowrap;" style-hover="background:#2E6BE6; color:#ffffff;">Send My Requirement</button>
+        </div>
+      </form>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#060D18; color:#F6F4F0; padding:clamp(56px,7vw,96px) 0 34px;">
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(20px,4vw,48px);">
+    <div style="display:grid; grid-template-columns:1.6fr 0.7fr 1fr; gap:clamp(28px,5vw,72px); padding-bottom:clamp(40px,5vw,72px); border-bottom:1px solid #1A2434;" data-footer-grid="">
+      <div>
+        <img src="uploads/pasted-1788470994531-0.png" alt="Sky Star: Trading &amp; Sourcing" style="height:clamp(58px,6vw,78px); width:auto; display:block; margin-bottom:18px;">
+        <div style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#8FB3F2; margin-bottom:26px;">Trading &amp; sourcing from requirement to delivery.</div>
+        <p style="font-size:15.5px; line-height:1.7; color:#93A4BE; margin:0; max-width:48ch; text-wrap:pretty;">Sky Star helps international businesses source products from Asia, coordinate purchasing and arrange delivery to their destination.</p>
+      </div>
+      <div>
+        <div style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#93A4BE; margin-bottom:20px;">Navigation</div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a href="#what-we-do" style="font-size:15px; color:#F6F4F0;" style-hover="color:#8FB3F2;">What We Do</a>
+          <a href="#what-we-source" style="font-size:15px; color:#F6F4F0;" style-hover="color:#8FB3F2;">What We Source</a>
+          <a href="#brands" style="font-size:15px; color:#F6F4F0;" style-hover="color:#8FB3F2;">Brands</a>
+          <a href="#how-it-works" style="font-size:15px; color:#F6F4F0;" style-hover="color:#8FB3F2;">How It Works</a>
+          <a href="#why-sky-star" style="font-size:15px; color:#F6F4F0;" style-hover="color:#8FB3F2;">Why Sky Star</a>
+          <a href="#faq" style="font-size:15px; color:#F6F4F0;" style-hover="color:#8FB3F2;">FAQ</a>
+          <a href="#contact" style="font-size:15px; color:#F6F4F0;" style-hover="color:#8FB3F2;">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#93A4BE; margin-bottom:20px;">Contact</div>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:15px; color:#F6F4F0;">
+          <span>[TBC: Business Email]</span>
+          <span>[TBC: Phone / WhatsApp]</span>
+          <span>[TBC: Hong Kong Address]</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:16px 28px; justify-content:space-between; align-items:flex-start; padding-top:28px;">
+      <div style="display:flex; flex-wrap:wrap; gap:8px 16px; font-size:13.5px; color:#93A4BE;">
+        <a href="#contact" style="color:#93A4BE;" style-hover="color:#F6F4F0;">Privacy Policy</a><span>·</span>
+        <a href="#contact" style="color:#93A4BE;" style-hover="color:#F6F4F0;">Terms of Use</a><span>·</span>
+        <a href="#contact" style="color:#93A4BE;" style-hover="color:#F6F4F0;">Cookie Policy</a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px; font-size:13px; line-height:1.6; color:#6E7C90; text-align:right;">
+        <span>Sky Star [TBC: Legal Company Name]</span>
+        <span>Hong Kong–registered trading and sourcing company</span>
+        <span>Registration Number: [TBC]</span>
+        <span>© 2026 Sky Star. All rights reserved.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroMedia&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;photograph&quot;,&quot;abstract&quot;],&quot;default&quot;:&quot;photograph&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;}}">
+class Component extends DCLogic {
+  state = { menuOpen: false, open: [true, false, false, false, false, false, false], sent: false, fileName: "" };
+
+  componentDidMount() {
+    const css = `@media (max-width: 1080px){
+      [data-nav-desktop]{display:none !important;}
+      [data-burger]{display:flex !important;}
+      [data-hero-grid]{grid-template-columns:1fr !important;}
+      [data-hero-media]{position:absolute !important; inset:0 !important; margin:0 !important; min-height:0 !important;}
+      #top{min-height:auto !important;}
+      [data-hero-inner]{padding-top:clamp(56px,14vw,96px) !important;}
+      [data-hero-inner] > div{padding-bottom:clamp(40px,9vw,72px) !important;}
+      #top img{object-position:100% 50% !important;}
+      [data-trust-grid]{grid-template-columns:1fr 1fr !important;}
+      [data-split]{grid-template-columns:1fr !important;}
+      [data-service-grid]{grid-template-columns:1fr !important;}
+      [data-service-grid] > div{padding-left:0 !important; padding-right:0 !important; border-right:none !important; border-bottom:1px solid #DCD8D0 !important;}
+      [data-service-grid] > div:last-child{border-bottom:none !important;}
+      [data-trust-grid] > div:nth-child(2){border-right:none !important;}
+      [data-trust-grid] > div:nth-child(1),[data-trust-grid] > div:nth-child(2){border-bottom:1px solid #1E2C43 !important; padding-bottom:clamp(28px,3vw,44px) !important;}
+      [data-cat-grid]{grid-template-columns:1fr 1fr !important;}
+      [data-brand-grid]{grid-template-columns:repeat(4,1fr) !important; max-width:none !important;}
+      [data-brandnote-grid]{grid-template-columns:1fr !important;}
+      [data-why-grid]{grid-template-columns:1fr !important;}
+      [data-why-grid] > div{grid-column:span 1 !important;}
+      [data-step]{grid-template-columns:1fr !important; gap:14px !important;}
+      [data-step-body]{grid-template-columns:1fr !important; gap:10px !important;}
+      [data-why-wide]{grid-template-columns:1fr !important; gap:14px !important;}
+      [data-footer-grid]{grid-template-columns:1fr 1fr !important;}
+    }
+    @media (max-width: 640px){
+      [data-trust-grid]{grid-template-columns:1fr !important;}
+      [data-trust-grid] > div{padding-left:0 !important; padding-right:0 !important; border-right:none !important; border-bottom:1px solid #1E2C43;}
+      [data-cat-grid]{grid-template-columns:1fr !important;}
+      [data-brand-grid]{grid-template-columns:repeat(2,1fr) !important; max-width:none !important;}
+      [data-form-row]{grid-template-columns:1fr !important;}
+      [data-form-row] button[type="submit"]{width:100% !important;}
+      [data-cta-requirement]{width:100% !important; justify-content:center !important; white-space:normal !important; text-align:center !important; padding:14px 20px !important; height:auto !important;}
+      [data-contact-grid]{grid-template-columns:1fr !important;}
+      [data-footer-grid]{grid-template-columns:1fr !important;}
+      header > div:first-child{height:74px !important;}
+      header img{height:40px !important;}
+      #top{min-height:78vh !important;}
+      #top h1{font-size:clamp(32px,8.5vw,44px) !important;}
+    }`;
+    const el = document.createElement("style");
+    el.textContent = css;
+    document.head.appendChild(el);
+  }
+
+  toggle(i) {
+    this.setState(s => { const o = s.open.slice(); o[i] = !o[i]; return { open: o }; });
+  }
+
+  renderVals() {
+    const o = this.state.open;
+    const media = this.props.heroMedia ?? "photograph";
+    const v = {
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      usePhoto: media === "photograph",
+      useAbstract: media === "abstract",
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      reset: () => this.setState({ sent: false, fileName: "" }),
+      pickFile: (e) => {
+        const f = e.target.files && e.target.files[0];
+        this.setState({ fileName: f ? f.name : "" });
+      },
+      fileNote: this.state.fileName || "Accepted file types and maximum upload size to be confirmed."
+    };
+    for (let i = 0; i < 7; i++) {
+      v["o" + i] = o[i];
+      v["s" + i] = o[i] ? "–" : "+";
+      v["t" + i] = () => this.toggle(i);
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>
