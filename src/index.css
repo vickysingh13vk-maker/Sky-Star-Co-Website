@@ -1,0 +1,290 @@
+/* Global reset & base type, mirroring the original design canvas <helmet> styles */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #f6f4f0;
+  color: #0b1526;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+a {
+  color: #2e6be6;
+  text-decoration: none;
+}
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+:focus-visible {
+  outline: 2px solid #2e6be6;
+  outline-offset: 3px;
+}
+::selection {
+  background: #0b1526;
+  color: #f6f4f0;
+}
+
+/* ── Interactive states ───────────────────────────────────────────────
+   Base/layout styles live inline (as React style objects) next to the
+   markup they belong to; anything that only applies on :hover/:focus
+   lives here as a real CSS pseudo-class instead. */
+
+.nav-link {
+  color: #3a4152;
+  transition: color 0.15s ease;
+}
+.nav-link:hover {
+  color: #0b1526;
+}
+
+.footer-link {
+  color: #f6f4f0;
+  transition: color 0.15s ease;
+}
+.footer-link:hover {
+  color: #8fb3f2;
+}
+
+.footer-legal-link {
+  color: #93a4be;
+  transition: color 0.15s ease;
+}
+.footer-legal-link:hover {
+  color: #f6f4f0;
+}
+
+.btn-primary-dark {
+  background: #0b1526;
+  color: #f6f4f0;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.btn-primary-dark:hover {
+  background: #2e6be6;
+  color: #ffffff;
+}
+
+.btn-primary-blue {
+  background: #2e6be6;
+  color: #ffffff;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.btn-primary-blue:hover {
+  background: #f6f4f0;
+  color: #0b1526;
+}
+
+.btn-accent-light {
+  background: #2e6be6;
+  color: #ffffff;
+  transition: background-color 0.15s ease;
+}
+.btn-accent-light:hover {
+  background: #5d9bff;
+}
+
+.btn-outline {
+  border: 1px solid #35415a;
+  color: #f6f4f0;
+  transition: border-color 0.15s ease;
+}
+.btn-outline:hover {
+  border-color: #f6f4f0;
+}
+
+.btn-outline-light {
+  border: 1px solid #cfcac1;
+  color: #0b1526;
+  transition: border-color 0.15s ease;
+}
+.btn-outline-light:hover {
+  border-color: #0b1526;
+}
+
+.card-cat {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.card-cat:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(11, 21, 38, 0.14);
+  border-color: #2e6be6;
+}
+
+.faq-toggle {
+  color: #0b1526;
+  transition: color 0.15s ease;
+}
+.faq-toggle:hover {
+  color: #2e6be6;
+}
+
+.form-field {
+  border: 1px solid #cfcac1;
+  transition: border-color 0.15s ease;
+}
+.form-field:focus {
+  border-color: #2e6be6;
+  outline: none;
+}
+
+.file-drop {
+  border: 1px dashed #cfcac1;
+  transition: border-color 0.15s ease;
+}
+.file-drop:hover {
+  border-color: #2e6be6;
+}
+
+/* ── Responsive layout ────────────────────────────────────────────────
+   The same data-* hooks the design canvas used as CSS selectors carry
+   over unchanged onto the JSX markup below. */
+
+@media (max-width: 1080px) {
+  [data-nav-desktop] {
+    display: none !important;
+  }
+  [data-burger] {
+    display: flex !important;
+  }
+  [data-hero-media] {
+    position: absolute !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+  #top {
+    min-height: auto !important;
+  }
+  [data-hero-inner] {
+    padding-top: clamp(56px, 14vw, 96px) !important;
+  }
+  [data-hero-inner] > div {
+    padding-bottom: clamp(40px, 9vw, 72px) !important;
+  }
+  #top img {
+    object-position: 100% 50% !important;
+  }
+  [data-trust-grid] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  [data-split] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-service-grid] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-service-grid] > div {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    border-right: none !important;
+    border-bottom: 1px solid #dcd8d0 !important;
+  }
+  [data-service-grid] > div:last-child {
+    border-bottom: none !important;
+  }
+  [data-trust-grid] > div:nth-child(2) {
+    border-right: none !important;
+  }
+  [data-trust-grid] > div:nth-child(1),
+  [data-trust-grid] > div:nth-child(2) {
+    border-bottom: 1px solid #1e2c43 !important;
+    padding-bottom: clamp(28px, 3vw, 44px) !important;
+  }
+  [data-cat-grid] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  [data-brand-grid] {
+    grid-template-columns: repeat(4, 1fr) !important;
+    max-width: none !important;
+  }
+  [data-brandnote-grid] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-why-grid] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-why-grid] > div {
+    grid-column: span 1 !important;
+  }
+  [data-step] {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  [data-step-body] {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  [data-why-wide] {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  [data-footer-grid] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-trust-grid] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-trust-grid] > div {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    border-right: none !important;
+    border-bottom: 1px solid #1e2c43;
+  }
+  [data-cat-grid] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-brand-grid] {
+    grid-template-columns: repeat(2, 1fr) !important;
+    max-width: none !important;
+  }
+  [data-form-row] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-form-row] button[type='submit'] {
+    width: 100% !important;
+  }
+  [data-cta-requirement] {
+    width: 100% !important;
+    justify-content: center !important;
+    white-space: normal !important;
+    text-align: center !important;
+    padding: 14px 20px !important;
+    height: auto !important;
+  }
+  [data-contact-grid] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-footer-grid] {
+    grid-template-columns: 1fr !important;
+  }
+  header > div:first-child {
+    height: 74px !important;
+  }
+  header img {
+    height: 40px !important;
+  }
+  #top {
+    min-height: 78vh !important;
+  }
+  #top h1 {
+    font-size: clamp(32px, 8.5vw, 44px) !important;
+  }
+}
