@@ -1,8 +1,17 @@
 import { colors } from '../styles/colors.js'
-import { navLinks, contactDetails } from '../data/content.js'
+import { navLinks } from '../data/content.js'
 import logoFooter from '../assets/images/logo-footer.png'
 
 const legalLinks = ['Privacy Policy', 'Terms of Use', 'Cookie Policy']
+
+// Distinct from the Contact section's placeholders — the footer uses its
+// own (shorter) phrasing in the original design, e.g. "Phone / WhatsApp"
+// rather than "Contact Number".
+const footerContactDetails = {
+  email: '[TBC: Business Email]',
+  phone: '[TBC: Phone / WhatsApp]',
+  address: '[TBC: Hong Kong Address]',
+}
 
 export default function Footer() {
   return (
@@ -78,9 +87,9 @@ export default function Footer() {
               Contact
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontSize: 15, color: colors.cream }}>
-              <span>{contactDetails.email}</span>
-              <span>{contactDetails.phone}</span>
-              <span>{contactDetails.address}</span>
+              <span>{footerContactDetails.email}</span>
+              <span>{footerContactDetails.phone}</span>
+              <span>{footerContactDetails.address}</span>
             </div>
           </div>
         </div>
