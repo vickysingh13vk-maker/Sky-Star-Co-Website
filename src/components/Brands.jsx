@@ -75,13 +75,13 @@ export default function Brands() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  padding: 12,
+                  padding: 10,
                 }}
               >
                 <img
                   src={logo}
                   alt={`Brand logo ${i + 1}`}
-                  style={{ width: '70%', height: '70%', objectFit: 'contain' }}
+                  style={{ width: '92%', height: '92%', objectFit: 'contain' }}
                 />
               </div>
             ))}
