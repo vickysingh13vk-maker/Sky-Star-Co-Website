@@ -3,6 +3,10 @@
   // Must match the Worker's name in the Cloudflare dashboard.
   "name": "sky-star-co-website",
   "compatibility_date": "2026-12-01",
+  // Builds the site as part of `wrangler deploy`, so no dashboard build command is needed.
+  "build": {
+    "command": "npm run build"
+  },
   // Static site: Cloudflare serves the output of `npm run build`.
   "assets": {
     "directory": "./dist"
