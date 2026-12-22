@@ -1,9 +1,9 @@
 import { colors } from '../styles/colors.js'
 import { otherRequirements } from '../data/content.js'
 import catVape from '../assets/images/cat-image-vape.webp'
-import catLed from '../assets/images/category-led.png'
+import catLed from '../assets/images/category-led.webp'
 import catToys from '../assets/images/cat-image-toys.webp'
-import catFurniture from '../assets/images/category-furniture.png'
+import catFurniture from '../assets/images/category-furniture.webp'
 
 const categories = [
   {
@@ -121,6 +121,7 @@ export default function WhatWeSource() {
                 <img
                   src={cat.image}
                   alt={`${cat.title} category`}
+                  loading="lazy"
                   style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                 />
                 <span

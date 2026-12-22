@@ -1,11 +1,15 @@
 import { useState } from 'react'
 import { colors } from '../styles/colors.js'
 import { contactDetails } from '../data/content.js'
-import whatsappIcon from '../assets/images/whatsapp-icon.png'
+import whatsappIcon from '../assets/images/whatsapp-icon.webp'
+
+const FILE_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.doc', '.docx', '.xls', '.xlsx']
+const MAX_FILE_MB = 10
 
 export default function Contact() {
   const [sent, setSent] = useState(false)
   const [fileName, setFileName] = useState('')
+  const [fileError, setFileError] = useState('')
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -18,11 +22,24 @@ export default function Contact() {
   const handleReset = () => {
     setSent(false)
     setFileName('')
+    setFileError('')
   }
 
   const handleFileChange = (e) => {
     const file = e.target.files && e.target.files[0]
-    setFileName(file ? file.name : '')
+    let error = ''
+    if (file) {
+      const name = file.name.toLowerCase()
+      if (!FILE_EXTENSIONS.some((ext) => name.endsWith(ext))) {
+        error = 'That file type is not supported. Please choose a PDF, image, Word or Excel file.'
+      } else if (file.size > MAX_FILE_MB * 1024 * 1024) {
+        error = `That file is too large. The maximum size is ${MAX_FILE_MB} MB.`
+      }
+    }
+    // Clear a rejected file so it can't be submitted with the form.
+    if (error) e.target.value = ''
+    setFileError(error)
+    setFileName(file && !error ? file.name : '')
   }
 
   return (
@@ -251,23 +268,23 @@ export default function Contact() {
                   <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, letterSpacing: '0.01em', marginBottom: 8 }}>
                     Full Name<span style={{ color: colors.blue }}>*</span>
                   </span>
-                  <input type="text" required placeholder="Enter your full name" className="form-field" style={inputStyle} />
+                  <input type="text" required name="fullName" placeholder="Enter your full name" className="form-field" style={inputStyle} />
                 </label>
                 <label style={{ display: 'block' }}>
                   <span style={labelStyle}>
                     Company Name<span style={{ color: colors.blue }}>*</span>
                   </span>
-                  <input type="text" required placeholder="Enter your company name" className="form-field" style={inputStyle} />
+                  <input type="text" required name="company" placeholder="Enter your company name" className="form-field" style={inputStyle} />
                 </label>
                 <label style={{ display: 'block' }}>
                   <span style={labelStyle}>
                     Business Email<span style={{ color: colors.blue }}>*</span>
                   </span>
-                  <input type="email" required placeholder="Enter your business email address" className="form-field" style={inputStyle} />
+                  <input type="email" required name="email" placeholder="Enter your business email address" className="form-field" style={inputStyle} />
                 </label>
                 <label style={{ display: 'block' }}>
                   <span style={labelStyle}>Phone / WhatsApp Number</span>
-                  <input type="tel" placeholder="Optional" className="form-field" style={inputStyle} />
+                  <input type="tel" name="phone" placeholder="Optional" className="form-field" style={inputStyle} />
                 </label>
               </div>
 
@@ -293,6 +310,7 @@ export default function Contact() {
                 <textarea
                   required
                   rows={2}
+                  name="requirement"
                   placeholder="Tell us about the product or service you need"
                   className="form-field"
                   style={textareaStyle}
@@ -304,7 +322,7 @@ export default function Contact() {
                   <span style={labelStyle}>
                     Quantity Required<span style={{ color: colors.blue }}>*</span>
                   </span>
-                  <input type="text" required placeholder="Enter the quantity required" className="form-field" style={inputStyle} />
+                  <input type="text" required name="quantity" placeholder="Enter the quantity required" className="form-field" style={inputStyle} />
                 </label>
                 <label style={{ display: 'block' }}>
                   <span style={labelStyle}>
@@ -313,6 +331,7 @@ export default function Contact() {
                   <input
                     type="text"
                     required
+                    name="destination"
                     placeholder="Where do the goods need to be delivered?"
                     className="form-field"
                     style={inputStyle}
@@ -324,6 +343,7 @@ export default function Contact() {
                 <span style={labelStyle}>Additional Information</span>
                 <textarea
                   rows={2}
+                  name="additionalInfo"
                   placeholder="Optional: add specifications, product links or any other useful details"
                   className="form-field"
                   style={textareaStyle}
@@ -335,6 +355,7 @@ export default function Contact() {
                 <label
                   className="file-drop"
                   style={{
+                    position: 'relative',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 14,
@@ -363,10 +384,21 @@ export default function Contact() {
                   <span style={{ fontSize: 13.5, lineHeight: 1.4, color: colors.slateMuted }}>
                     Optional: upload a product specification, image or reference document
                   </span>
-                  <input type="file" onChange={handleFileChange} style={{ display: 'none' }} />
+                  <input
+                    type="file"
+                    name="file"
+                    accept={FILE_EXTENSIONS.join(',')}
+                    onChange={handleFileChange}
+                    aria-describedby="file-hint"
+                    className="visually-hidden"
+                  />
                 </label>
-                <p style={{ margin: '8px 0 0', fontSize: 12.5, color: colors.taupe }}>
-                  {fileName || 'Accepted file types and maximum upload size to be confirmed.'}
+                <p
+                  id="file-hint"
+                  aria-live="polite"
+                  style={{ margin: '8px 0 0', fontSize: 12.5, color: fileError ? '#B3261E' : colors.slateMuted }}
+                >
+                  {fileError || fileName || `PDF, image, Word or Excel file, up to ${MAX_FILE_MB} MB.`}
                 </p>
               </div>
 
@@ -377,6 +409,7 @@ export default function Contact() {
                 <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer' }}>
                   <input
                     type="checkbox"
+                    name="consent"
                     required
                     style={{ width: 20, height: 20, marginTop: 1, accentColor: colors.blue, flex: 'none' }}
                   />

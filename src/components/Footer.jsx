@@ -1,6 +1,6 @@
 import { colors } from '../styles/colors.js'
 import { navLinks } from '../data/content.js'
-import logoFooter from '../assets/images/logo-footer.png'
+import logoFooter from '../assets/images/logo-footer.webp'
 
 const legalLinks = ['Privacy Policy', 'Terms of Use', 'Cookie Policy']
 

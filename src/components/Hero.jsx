@@ -1,6 +1,6 @@
 import { colors } from '../styles/colors.js'
-import heroFreight from '../assets/images/hero-freight.png'
-import whatsappIcon from '../assets/images/whatsapp-icon.png'
+import heroFreight from '../assets/images/hero-freight.webp'
+import whatsappIcon from '../assets/images/whatsapp-icon.webp'
 
 // Mirrors the original design canvas's `heroMedia` enum prop ("photograph"
 // vs "abstract"). Swap this constant to switch the hero background.

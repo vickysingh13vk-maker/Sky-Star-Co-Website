@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { colors } from '../styles/colors.js'
 import { navLinks } from '../data/content.js'
-import logoHeader from '../assets/images/logo-header.png'
+import logoHeader from '../assets/images/logo-header.webp'
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -57,6 +57,7 @@ export default function Header() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <a
             href="#contact"
+            data-header-cta=""
             className="btn-primary-dark"
             style={{
               display: 'inline-flex',
@@ -68,6 +69,7 @@ export default function Header() {
               letterSpacing: '0.14em',
               textTransform: 'uppercase',
               fontWeight: 600,
+              whiteSpace: 'nowrap',
             }}
           >
             Request a Quote

@@ -5,7 +5,12 @@ import brandLogo2 from '../assets/images/brand-logo-2.webp'
 import brandLogo3 from '../assets/images/brand-logo-3.webp'
 import brandLogo4 from '../assets/images/brand-logo-4.webp'
 
-const brandLogos = [brandLogo1, brandLogo2, brandLogo3, brandLogo4]
+const brandLogos = [
+  { name: 'Lost Mary', src: brandLogo1 },
+  { name: 'Elfbar', src: brandLogo2 },
+  { name: 'OXVA', src: brandLogo3 },
+  { name: 'Geek Bar', src: brandLogo4 },
+]
 
 export default function Brands() {
   return (
@@ -65,9 +70,9 @@ export default function Brands() {
             data-brand-grid=""
             style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(12px,1.4vw,18px)', alignContent: 'start' }}
           >
-            {brandLogos.map((logo, i) => (
+            {brandLogos.map((logo) => (
               <div
-                key={i}
+                key={logo.name}
                 style={{
                   border: `1px solid ${colors.borderSand}`,
                   background: colors.white,
@@ -79,8 +84,8 @@ export default function Brands() {
                 }}
               >
                 <img
-                  src={logo}
-                  alt={`Brand logo ${i + 1}`}
+                  src={logo.src}
+                  alt={logo.name}
                   style={{ width: '92%', height: '92%', objectFit: 'contain' }}
                 />
               </div>
